@@ -12,6 +12,7 @@
 | `kube-apiserver` | Receives and processes requests to the Kubernetes cluster. |
 | `etcd`           | Stores the cluster's configuration and state.              |
 | `kube-scheduler` | Chooses which node should run each new pod.                |
+
 The API server handles cluster requests, etcd stores cluster data, and the scheduler assigns pods to nodes.
 
 ## Exercise 2
