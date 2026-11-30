@@ -53,9 +53,12 @@ A database outage does not necessarily mean the application process is dead. Usi
 It leaves a Deployment revision in Kubernetes rollout history.
 - The rollback changes the live cluster configuration, but does not modify Git commits or repository files.
 
-(c) `k8s/deployment.yaml` still specifies `replicas: 1` and the valid image `scoreboard:tp4-fixed`. The bad image change affected only the live cluster, not the YAML file.
+(c) `k8s/deployment.yaml` still specifies `replicas: 1` and the valid image from lab sheet 3, `ghcr.io/nourkh2245/devops-lab:ada1be7083dedc573abcf918be00adec1dc1e219`. The bad image change affected only the live cluster, not the YAML file.
 ![verification](screenshots/lab4/06-verification.png)
+## Part E
+After `kubectl scale --replicas=2`, `kubectl diff -f k8s/` showed the replicas difference. We applied the files again, so the cluster went back to one replica and the file keeps `replicas: 1`. `kubectl diff -f k8s/` now prints nothing.
+
 ## Exercise 5
-(a) None of the four direct cluster changes are visible in the repository unless they are also saved in the YAML files and committed to Git.
+(a) None of them. `set env`, `patch`, `set image` and `scale` only changed the live objects in the cluster. They are not in any file and not in the Git history, so a colleague who reads only the repository cannot see them.
 
 (b) Argo CD (GitOps tool): continuously compares the cluster with the configuration in Git and automatically reconciles differences.
