@@ -42,10 +42,10 @@ Argo CD (pull). There is no cluster credential stored outside the cluster and no
 30 days = 30 × 24 × 60 = 43 200 minutes.
 Budget = (1 − 0.995) × 43 200 = 0.005 × 43 200 = **216 minutes** (3 h 36 min) of total failure per month.
 
-(b) We measured `ok=168 err=32`, so the error ratio is 32 / 200 = **0.16**. The metrics agree: `status="2xx"` 168 and `status="5xx"` 32. It is lower than 0.2 because each request fails at random with probability 0.2. With 200 requests we expect 40 ± 6 errors, so 32 is normal sampling noise.
+(b) We put the loop of the lab sheet in a small script, `check.sh`, so we can run it again after the revert. We measured `ok=162 err=38`, so the error ratio is 38 / 200 = **0.19**. The metrics agree: `status="2xx"` 162 and `status="5xx"` 38. It is close to 0.2 but not exact, because each request fails at random with probability 0.2. With 200 requests we expect 40 ± 6 errors, so 38 is normal sampling noise.
 
-(c) With a ratio of 0.16 we burn the budget 0.16 / 0.005 = **32 times** faster than allowed.
-30 days / 32 = 0.9375 days ≈ **22.5 hours** (same as 216 min / 0.16 = 1350 min). The budget of the whole month is gone in less than one day.
+(c) With a ratio of 0.19 we burn the budget 0.19 / 0.005 = **38 times** faster than allowed.
+30 days / 38 ≈ 0.79 days ≈ **19 hours** (same as 216 min / 0.19 ≈ 1137 min). The budget of the whole month is gone in less than one day.
 
 (d) Prometheus alert expression (error ratio of `/scoreboard` over the last 5 minutes above the objective):
 
@@ -65,7 +65,7 @@ sum(rate(scoreboard_http_requests_total{route="/scoreboard"}[1h]))
 > 14.4 * 0.005
 ```
 
-After the `git revert` and the sync, the same loop gave `ok=200 err=0` (screenshot above).
+After the `git revert` and the sync, the same test gave `ok=200 err=0` (screenshot above).
 
 ## Exercise 4
 
@@ -85,7 +85,7 @@ After the `git revert` and the sync, the same loop gave `ok=200 err=0` (screensh
 ![canary](screenshots/lab5/05-canary.png)
 ![canary_rejected](screenshots/lab5/06-canary-rejected.png)
 
-(a) Out of 20 requests: **14 `decay`** and **6 `static`**.
+(a) Out of 20 requests (`modes.sh`, the loop of the lab sheet): **14 `decay`** and **6 `static`**.
 
 (b) The number of pods. The Service selects `app: scoreboard`, so it has 4 endpoints: 3 stable pods and 1 canary pod. kube-proxy spreads the connections about equally between the endpoints, so the canary gets about 1/4 = 25 % of the traffic. 6/20 = 30 % is close to that with only 20 requests. There is no traffic weight anywhere, only pod counts.
 
