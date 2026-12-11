@@ -19,7 +19,7 @@ spec:
         fsGroup: 10001
       containers:
         - name: app
-          image: ghcr.io/nourkh2245/devops-lab:96a7989de92ad9d25bb782e889aba304eeff72b9
+          image: ghcr.io/nourkh2245/devops-lab@sha256:bdf5564ba6740ae09869db9ad106646e707263d71c6f65d2eeca3ebe1a7290a5
           ports:
             - name: http
               containerPort: 8000
